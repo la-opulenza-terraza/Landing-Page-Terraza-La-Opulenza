@@ -2547,7 +2547,13 @@ button {
     width: 42px;
     height: 42px;
     font-size: 1.1rem;
+  }
+  .lightbox-prev {
     left: 8px;
+    right: auto;
+  }
+  .lightbox-next {
+    left: auto;
     right: 8px;
   }
   .lightbox-close {
