@@ -55,6 +55,8 @@ function initMobileDrawer() {
     if (mobileDrawer.classList.contains('open')) return;
     previousBodyOverflow = document.body.style.overflow;
     mobileDrawer.classList.add('open');
+    document.body.classList.add('mobile-menu-open');
+    document.getElementById('header')?.classList.add('mobile-menu-open');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
     mobileDrawer.setAttribute('aria-hidden', 'false');
@@ -66,6 +68,8 @@ function initMobileDrawer() {
   const closeDrawer = (restoreFocus = true) => {
     if (!mobileDrawer.classList.contains('open')) return;
     mobileDrawer.classList.remove('open');
+    document.body.classList.remove('mobile-menu-open');
+    document.getElementById('header')?.classList.remove('mobile-menu-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
     mobileDrawer.setAttribute('aria-hidden', 'true');
@@ -557,7 +561,7 @@ function initScrollSpy() {
 
 /* ================= 6. SCROLL REVEAL ANIMATIONS ================= */
 function initScrollAnimations() {
-  const animatedElements = document.querySelectorAll('.feature-strip-item, .contact-big-card, .location-card, .map-embed-wrapper, .custom-quote-box, .calendar-card, .calendar-perk-card');
+  const animatedElements = document.querySelectorAll('.section-header, .gallery-filters, .feature-strip-item, .contact-big-card, .location-card, .map-embed-wrapper, .nav-apps-block, .custom-quote-box, .calendar-card, .calendar-perk-card');
 
   if (!('IntersectionObserver' in window)) return;
 
@@ -569,8 +573,8 @@ function initScrollAnimations() {
       }
     });
   }, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.12,
+    rootMargin: '0px 0px -30px 0px'
   });
 
   animatedElements.forEach(el => {
