@@ -4,13 +4,13 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <!--  ============================================================
          SITEMAP — Terraza La Opulenza
-         Dominio: https://www.terrazalaopulenza.com.mx
-         Generado: 2026-11-25
+         Dominio: https://terrazalaopulenza.com.mx
+         Generado: 2026-12-11
          Estructura: Single-Page Application (SPA)
     ============================================================  -->
   <url>
-    <loc>https://www.terrazalaopulenza.com.mx/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://terrazalaopulenza.com.mx/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>

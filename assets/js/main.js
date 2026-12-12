@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initStickyHeader();
   initMobileDrawer();
+  initWhatsAppTracking();
   initCoverflowCarousels();
   initGalleryLightbox();
   initScrollSpy();
@@ -36,6 +37,21 @@ function initStickyHeader() {
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
+}
+
+/* Registra un único evento en GTM y deja que el enlace abra WhatsApp normalmente. */
+function initWhatsAppTracking() {
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const link = target?.closest('a[href^="https://wa.me/"]');
+    if (!link) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'clic_whatsapp',
+      link_url: link.href
+    });
+  });
 }
 
 /* ================= 2. MOBILE DRAWER ================= */
